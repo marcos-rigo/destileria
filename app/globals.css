@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #1D2E5A;
+  --foreground: #F7FAFB;
+  --card: #15203A;
+  --card-foreground: #F7FAFB;
+  --popover: #15203A;
+  --popover-foreground: #F7FAFB;
+  --primary: #F7FAFB;
+  --primary-foreground: #1D2E5A;
+  --secondary: #374773;
+  --secondary-foreground: #F7FAFB;
+  --muted: #374773;
+  --muted-foreground: #AEB4C9;
+  --accent: #374773;
+  --accent-foreground: #F7FAFB;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #F7FAFB;
+  --border: #959CB0;
+  --input: #374773;
+  --ring: #AEB4C9;
+  --radius: 0.625rem;
+
+  --navy: #1D2E5A;
+  --navy-light: #374773;
+  --navy-deep: #15203A;
+  --cream: #F7FAFB;
+  --botanical: #959CB0;
+  --botanical-light: #AEB4C9;
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback', sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-navy-deep: var(--navy-deep);
+  --color-cream: var(--cream);
+  --color-botanical: var(--botanical);
+  --color-botanical-light: var(--botanical-light);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Botanical pattern overlay */
+.botanical-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23959CB0' stroke-opacity='0.06' stroke-width='0.5'%3E%3Cpath d='M30 5 C30 5 25 15 20 20 C15 25 5 30 5 30 C5 30 15 35 20 40 C25 45 30 55 30 55 C30 55 35 45 40 40 C45 35 55 30 55 30 C55 30 45 25 40 20 C35 15 30 5 30 5Z'/%3E%3Cpath d='M30 15 L30 45'/%3E%3Cpath d='M15 30 L45 30'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #15203A;
+}
+::-webkit-scrollbar-thumb {
+  background: #374773;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #959CB0;
+}
